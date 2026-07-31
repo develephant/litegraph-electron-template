@@ -1,0 +1,31 @@
+{
+  "name": "litegraph-nativefier-template",
+  "version": "1.0.0",
+  "description": "Template for wrapping a Litegraph.js canvas from a CDN into a Windows Electron app.",
+  "main": "main.js",
+  "scripts": {
+    "build": "node build.js",
+    "postinstall": "electron-builder install-app-deps",
+    "dist": "node build.js"
+  },
+  "build": {
+    "appId": "com.example.litegraph-nativefier-template",
+    "productName": "MyLitegraphApp",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "app.config.json",
+      "build/**/*",
+      "assets/**/*"
+    ],
+    "win": {
+      "target": "portable"
+    }
+  },
+  "devDependencies": {
+    "electron": "25.9.0",
+    "electron-builder": "24.9.1"
+  }
+}

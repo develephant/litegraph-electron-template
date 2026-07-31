@@ -1,0 +1,9 @@
+{
+  "appName": "MyLitegraphApp",
+  "cdnUrl": "https://cdn.jsdelivr.net/npm/litegraph.js/build/litegraph.min.js",
+  "cssUrl": "https://cdn.jsdelivr.net/npm/litegraph.js/css/litegraph.css",
+  "width": 1280,
+  "height": 800,
+  "icon": "assets/icon.ico",
+  "outDir": "dist"
+}
