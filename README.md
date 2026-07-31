@@ -1,4 +1,4 @@
-# litegraph-nativefier-template
+# litegraph-electron-template
 
 A copy-per-project template that wraps a Litegraph.js canvas (loaded from a CDN) into a Windows desktop app using Electron and electron-builder.
 
