@@ -10,10 +10,9 @@
 <body>
   <canvas id="mycanvas"></canvas>
   <script src="{{CDN_URL}}"></script>
-  <script>
-    const graph = new LGraph();
-    const canvas = new LGraphCanvas("#mycanvas", graph);
-    graph.start();
-  </script>
+  <script src="nodes/io.js"></script>
+  <script src="nodes/math.js"></script>
+  <script src="nodes/cargo.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>

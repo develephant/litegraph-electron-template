@@ -31,6 +31,19 @@ if (fs.existsSync('./src/style.css')) {
   fs.copyFileSync('./src/style.css', path.join(buildDir, 'style.css'));
 }
 
+// copy nodes/
+const srcNodesDir = path.join(__dirname, 'src', 'nodes');
+const nodesOutDir = path.join(buildDir, 'nodes');
+if (fs.existsSync(srcNodesDir)) {
+  if (!fs.existsSync(nodesOutDir)) fs.mkdirSync(nodesOutDir, { recursive: true });
+  fs.cpSync(srcNodesDir, nodesOutDir, { recursive: true, force: true });
+}
+
+// copy app.js
+if (fs.existsSync('./src/app.js')) {
+  fs.copyFileSync('./src/app.js', path.join(buildDir, 'app.js'));
+}
+
 console.log('Build output written to:', buildDir);
 
 const packageJson = JSON.parse(fs.readFileSync('./package.json', 'utf8'));
@@ -45,5 +58,9 @@ if (fs.existsSync(iconPath)) {
 }
 fs.writeFileSync('./package.json', JSON.stringify(packageJson, null, 2) + '\n', 'utf8');
 
-console.log('Running electron-builder --win ...');
-execSync('npx electron-builder --win', { stdio: 'inherit' });
+if (process.argv.includes('--dev')) {
+  console.log('Dev build complete. Skipping electron-builder packaging.');
+} else {
+  console.log('Running electron-builder --win ...');
+  execSync('npx electron-builder --win', { stdio: 'inherit' });
+}
